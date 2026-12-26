@@ -1,12 +1,50 @@
-:root { --bg: #F2F3F5; --card: #FFFFFF; --ink: #16181D; --muted: #5B6170; --accent: #C2335B; --line: #E1E4E9; }
-@media (prefers-color-scheme: dark) { :root { --bg: #0F1115; --card: #1B1E25; --ink: #F3F4F6; --muted: #A6ACB8; --accent: #F27A9B; --line: #2B2F38; } }
+/* Tinymus Labs: indigo studio identity. Layout: mark and headline on an indigo block, then an index of apps. */
+@font-face { font-family: Bricolage; src: url(/assets/BricolageGrotesque-ExtraBold.ttf); font-weight: 800; font-display: swap; }
+@font-face { font-family: Jakarta; src: url(/assets/PlusJakartaSans-Medium.ttf); font-weight: 400 600; font-display: swap; }
+@font-face { font-family: Jakarta; src: url(/assets/PlusJakartaSans-Bold.ttf); font-weight: 700; font-display: swap; }
+:root { --bg: #EFF0F8; --card: #FFFFFF; --ink: #151833; --muted: #565B7D; --accent: #2E3AA1; --block: #2E3AA1; --on-block: #FFFFFF; --on-block-soft: #C9CEFF; --line: #D9DCEC; color-scheme: light; }
+@media (prefers-color-scheme: dark) { :root { --bg: #0E1020; --card: #191C33; --ink: #F1F2FB; --muted: #A9AECB; --accent: #A3ADFF; --line: #2A2E4A; color-scheme: dark; } }
 * { box-sizing: border-box; }
-body { margin: 0; background: var(--bg); color: var(--ink); font: 17px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
-main { max-width: 720px; margin: 0 auto; padding: 32px 16px 64px; }
-h1 { font-size: 34px; line-height: 1.15; margin: 12px 0 4px; }
-h2 { font-size: 21px; margin: 36px 0 8px; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 17px/1.6 Jakarta, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+main { max-width: 720px; margin: 0 auto; padding: 24px 20px 64px; }
+h1, h2 { font-family: Bricolage, -apple-system, sans-serif; font-weight: 800; text-wrap: balance; }
+h1 { font-size: 40px; line-height: 1.1; margin: 16px 0 8px; }
+h2 { font-size: 23px; line-height: 1.2; margin: 36px 0 8px; }
 h3 { font-size: 17px; margin: 20px 0 4px; }
 a { color: var(--accent); }
+a:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
 .muted, footer { color: var(--muted); font-size: 15px; }
+header.brand a { display: inline-flex; align-items: center; gap: 10px; color: var(--ink); text-decoration: none; font: 800 19px Bricolage, sans-serif; }
+header.brand img { width: 36px; height: 36px; }
 .card { background: var(--card); border-radius: 20px; padding: 4px 20px; margin: 20px 0; }
 footer { border-top: 1px solid var(--line); margin-top: 48px; padding-top: 16px; }
+
+/* Home */
+.home main { max-width: 960px; padding-top: 16px; }
+.block { background: var(--block); color: var(--on-block); border-radius: 32px; padding: 24px; margin-top: 0; }
+.block .name { display: flex; align-items: center; gap: 10px; font: 800 19px Bricolage, sans-serif; }
+.block .name img { width: 36px; height: 36px; border-radius: 10px; box-shadow: 0 0 0 1px rgb(255 255 255 / .35); }
+.hero { display: flex; flex-direction: column-reverse; gap: 8px; padding-top: 28px; }
+.hero h1 { font-size: clamp(38px, 7vw, 64px); line-height: 1.02; margin: 0; max-width: 11ch; }
+.hero p { margin: 16px 0 0; max-width: 34ch; color: var(--on-block-soft); }
+.hero > img { width: min(62%, 320px); height: auto; align-self: flex-end; }
+.floor { display: none; }
+@media (min-width: 720px) {
+  .block { padding: 40px 48px; }
+  .hero { flex-direction: row; align-items: flex-end; justify-content: space-between; padding-top: 56px; }
+  .hero > img { width: 320px; }
+  .floor { display: block; height: 2px; background: rgb(255 255 255 / .35); margin-bottom: 8px; }
+  .hero-text { padding-bottom: 32px; }
+}
+.hero-text { padding-bottom: 24px; }
+.section { display: flex; flex-wrap: wrap; gap: 8px 40px; margin-top: 48px; }
+.section h2 { flex: 0 0 180px; margin: 0; }
+.section > div { flex: 1 1 340px; }
+a.app { display: flex; align-items: center; gap: 18px; background: var(--card); border-radius: 24px; padding: 18px; color: var(--ink); text-decoration: none; }
+a.app:hover .go { text-decoration: underline; }
+a.app img { width: 76px; height: 76px; border-radius: 22%; flex: none; border: 1px solid var(--line); }
+a.app h3 { font: 800 23px/1.2 Bricolage, sans-serif; margin: 0 0 2px; }
+a.app p { margin: 0; line-height: 1.45; }
+.go { color: var(--accent); font-weight: 700; font-size: 15px; }
+.section p.big { margin: 0 0 8px; }
+.home footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; }
